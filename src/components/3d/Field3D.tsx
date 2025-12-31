@@ -1,7 +1,7 @@
 'use client';
 
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text, Html } from '@react-three/drei';
+import { OrbitControls, Html } from '@react-three/drei';
 import { useRef, useMemo, useState, ReactElement } from 'react';
 import * as THREE from 'three';
 
@@ -179,22 +179,12 @@ function HeatmapGrid({ data }: { data: number[][] }) {
 function DirectionLabels() {
   return (
     <>
-      <Text
-        position={[-5.5, 0.5, -4.2]}
-        fontSize={0.3}
-        color="#10b981"
-        anchorX="center"
-      >
-        수비
-      </Text>
-      <Text
-        position={[5.5, 0.5, -4.2]}
-        fontSize={0.3}
-        color="#ef4444"
-        anchorX="center"
-      >
-        공격
-      </Text>
+      <Html position={[-5.5, 0.5, -4.2]} center>
+        <div className="text-emerald-400 font-bold text-sm">수비</div>
+      </Html>
+      <Html position={[5.5, 0.5, -4.2]} center>
+        <div className="text-red-400 font-bold text-sm">공격</div>
+      </Html>
     </>
   );
 }
@@ -212,15 +202,11 @@ function Scene({ data, teamName }: Field3DProps) {
       <HeatmapGrid data={data} />
       <DirectionLabels />
 
-      <Text
-        position={[0, 3, -4.5]}
-        fontSize={0.4}
-        color="#ffffff"
-        anchorX="center"
-        font="/fonts/pretendard.woff"
-      >
-        {teamName} 액션 히트맵 (3D)
-      </Text>
+      <Html position={[0, 3, -4.5]} center>
+        <div className="text-white font-bold text-lg whitespace-nowrap">
+          {teamName} 액션 히트맵 (3D)
+        </div>
+      </Html>
 
       <OrbitControls
         enablePan={true}

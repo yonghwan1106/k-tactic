@@ -1,7 +1,7 @@
 'use client';
 
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text, Html, Line } from '@react-three/drei';
+import { OrbitControls, Html, Line } from '@react-three/drei';
 import { useRef, useState, useMemo, ReactElement } from 'react';
 import * as THREE from 'three';
 
@@ -85,15 +85,11 @@ function PlayerSphere({
         />
       </mesh>
       {/* 선수 번호/위치 */}
-      <Text
-        position={[0, 0.5, 0]}
-        fontSize={0.2}
-        color="#ffffff"
-        anchorX="center"
-        anchorY="middle"
-      >
-        {index === 0 ? 'GK' : index <= 4 ? 'DF' : index <= 7 ? 'MF' : 'FW'}
-      </Text>
+      <Html position={[0, 0.5, 0]} center>
+        <div className="text-white text-xs font-bold">
+          {index === 0 ? 'GK' : index <= 4 ? 'DF' : index <= 7 ? 'MF' : 'FW'}
+        </div>
+      </Html>
       {/* 호버 시 상세 정보 */}
       {hovered && (
         <Html position={[0, 0.8, 0]} center>
@@ -187,22 +183,12 @@ function TeamFormation({
   return (
     <group>
       {/* 팀 이름 */}
-      <Text
-        position={[xOffset, 0.5, -5]}
-        fontSize={0.4}
-        color={color}
-        anchorX="center"
-      >
-        {team}
-      </Text>
-      <Text
-        position={[xOffset, 0.2, -5]}
-        fontSize={0.25}
-        color="#a1a1aa"
-        anchorX="center"
-      >
-        {formation}
-      </Text>
+      <Html position={[xOffset, 0.5, -5]} center>
+        <div className="text-center">
+          <div className="font-bold text-sm" style={{ color }}>{team}</div>
+          <div className="text-zinc-400 text-xs">{formation}</div>
+        </div>
+      </Html>
 
       {/* 선수 구체 */}
       {positions.map((pos, i) => (
@@ -262,15 +248,9 @@ function Scene({
       />
 
       {/* VS 텍스트 */}
-      <Text
-        position={[0, 1, 0]}
-        fontSize={0.6}
-        color="#ffffff"
-        anchorX="center"
-        fontWeight="bold"
-      >
-        VS
-      </Text>
+      <Html position={[0, 1, 0]} center>
+        <div className="text-white text-2xl font-black">VS</div>
+      </Html>
 
       <OrbitControls
         enablePan={true}
